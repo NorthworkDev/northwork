@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply: UI/UX Designer - Northwork</title>
+  <link rel="icon" type="image/png" href="flavicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="career-detail.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar">
+      <a class="topbar-logo" href="index.html" aria-label="Home">
+        <img src="logo.png" alt="Northwork logo">
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="index.html">HOME</a>
+        <button class="games-toggle" id="games-toggle" type="button" aria-expanded="false" aria-controls="games-menu">
+          GAMES
+          <span class="games-chevron" aria-hidden="true">keyboard_arrow_down</span>
+        </button>
+        <a href="#">SOFTWARE</a>
+        <a href="about.html">ABOUT</a>
+        <a href="careers.html">CAREERS</a>
+      </nav>
+      <a class="login" href="#">Log in</a>
+    </div>
+    <div class="games-menu" id="games-menu" aria-hidden="true">
+      <div class="games-menu-inner">
+        <div class="games-menu-content">
+          <div class="game-posters">
+            <img src="placeholder.png" alt="Game poster placeholder">
+            <img src="placeholder.png" alt="Game poster placeholder">
+            <img src="placeholder.png" alt="Game poster placeholder">
+            <img src="placeholder.png" alt="Game poster placeholder">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="job-page">
+    <a class="job-back" href="ui-ux-designer.html">Back to job</a>
+    <h1>UI/UX Designer</h1>
+    <div class="job-copy">
+      <p>Northwork, Tries to create entertainment and interactive experiences.</p>
+      <p>Work with our team on creative experiences in game development and other.</p>
+      <p>Northwork is actively looking for the best fit for a UI/UX Designer position. This will offer you the experience to work with a small hand of our best UI/UX Designers, this will need you stepping out of your confort zone at times to work in other special projects.</p>
+      <p>Candidates should have a passion for games and interactive entertainment, a strong understanding of user-centered design principles, and experience with tools such as Figma and Adobe Creative Suite. A keen eye for detail, creativity, and the ability to create intuitive and engaging user experiences are essential.</p>
+
+      <h2>WHAT WE DO:</h2>
+      <p>Creating intuitive, visually appealing, and user-friendly interfaces for games and interactive experiences.</p>
+      <p>Designing user flows, wireframes, prototypes, and high-fidelity UI designs.</p>
+      <p>Working on large-scale projects, collaborating with Game Developers, Artists, and other team members to ensure a consistent user experience.</p>
+      <p>Improving existing interfaces through UX research, usability testing, and user feedback.</p>
+      <p>Creating and maintaining design systems, reusable UI components, and design documentation.</p>
+      <p>Ensuring all designs are functional, accessible, consistent, and aligned with the project's vision.</p>
+
+      <h2>WHAT WE DON'T TOLERATE:</h2>
+      <p>Poorly designed or rushed interfaces. Designs don't have to be perfect on the first attempt, but they should be refined and improved before being considered finished.</p>
+      <p>Ignoring user experience. Creating designs that look good but are confusing, difficult to navigate, or unintuitive for the end user.</p>
+      <p>Lack of consistency. Not following established design guidelines, using inconsistent UI elements, or ignoring the project's visual direction will create confusion and make the overall experience feel unpolished.</p>
+      <p>Not accepting feedback. Design is an iterative process, and being unable to take criticism or improve your work based on feedback will slow down the team's progress..</p>
+
+      <h2>REQUIREMENTS:</h2>
+      <p>1 year of experience with Figm or other professional design tools.</p>
+      <p>Experience creating wireframes, prototypes, and user flows.</p>
+      <p>Understanding of UI design principles, typography, spacing, and color theory.</p>
+      <p>Experience designing interfaces for games or interactive applications.</p>
+      <p>Experience with at least Roblox Studio or Unity.</p>
+
+      <h2>GOOD SKILLS TO HAVE FOR THIS JOB:</h2>
+      <p>Experience with Adobe Photoshop, Illustrator, or other graphic design tools.</p>
+      <p>Experience with motion graphics and UI animations.</p>
+      <p>Understanding of responsive design and accessibility.</p>
+      <p>Knowledge of other game development areas such as Animation, Audio, Gameplay, or 3D Design.</p>
+    </div>
+    <section class="application-section">
+      <h2>Apply for this job</h2>
+      <p class="application-note"><span class="required-mark">*</span> indicates a required field</p>
+      <form class="application-form" id="application-form" data-role="UI/UX Designer">
+        <label class="application-field">
+          <span>First Name <b class="required-mark">*</b></span>
+          <input type="text" name="firstName" autocomplete="given-name" required>
+        </label>
+        <label class="application-field">
+          <span>Last Name <b class="required-mark">*</b></span>
+          <input type="text" name="lastName" autocomplete="family-name" required>
+        </label>
+        <label class="application-field">
+          <span>Email <b class="required-mark">*</b></span>
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <div class="application-row">
+          <label class="application-field">
+            <span>Country</span>
+            <input type="text" name="country" autocomplete="country-name">
+          </label>
+          <label class="application-field">
+            <span>Phone</span>
+            <input type="tel" name="phone" autocomplete="tel">
+          </label>
+        </div>
+        <label class="application-field">
+          <span>Location (City)</span>
+          <input type="text" name="city" autocomplete="address-level2">
+        </label>
+        <button class="application-submit" type="submit">SUBMIT</button>
+        <p class="application-status" id="application-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav class="footer-socials" aria-label="Social media">
+      <a href="https://discord.gg/SKcwUtDe2K" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="fa-brands fa-discord" aria-hidden="true"></i></a>
+      <span role="img" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></span>
+      <a href="https://www.youtube.com/@NorthworkStudios" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+      <a href="https://www.tiktok.com/@northworkstudios" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+    </nav>
+    <div class="footer-details">
+      <nav class="footer-links" aria-label="Policies">
+        <a href="#">Cookie Policy</a>
+        <a href="#">Legal</a>
+      </nav>
+      <div class="footer-meta">
+        <span class="footer-year">2025</span>
+        <span class="footer-brand">Northwork</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const gamesToggle = document.getElementById("games-toggle");
+    const gamesMenu = document.getElementById("games-menu");
+    const siteHeader = document.querySelector(".site-header");
+
+    function setGamesMenuOpen(isOpen) {
+      gamesToggle.setAttribute("aria-expanded", String(isOpen));
+      gamesMenu.setAttribute("aria-hidden", String(!isOpen));
+      gamesMenu.classList.toggle("is-open", isOpen);
+    }
+
+    gamesToggle.addEventListener("click", () => {
+      setGamesMenuOpen(gamesToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!siteHeader.contains(event.target)) {
+        setGamesMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && gamesToggle.getAttribute("aria-expanded") === "true") {
+        setGamesMenuOpen(false);
+        gamesToggle.focus();
+      }
+    });
+  </script>
+  <script src="career-application.js"></script>
+</body>
+</html>

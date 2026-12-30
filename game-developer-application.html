@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply: Game Developer - Northwork</title>
+  <link rel="icon" type="image/png" href="flavicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="career-detail.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar">
+      <a class="topbar-logo" href="index.html" aria-label="Home">
+        <img src="logo.png" alt="Northwork logo">
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="index.html">HOME</a>
+        <button class="games-toggle" id="games-toggle" type="button" aria-expanded="false" aria-controls="games-menu">
+          GAMES
+          <span class="games-chevron" aria-hidden="true">keyboard_arrow_down</span>
+        </button>
+        <a href="#">SOFTWARE</a>
+        <a href="about.html">ABOUT</a>
+        <a href="careers.html">CAREERS</a>
+      </nav>
+      <a class="login" href="#">Log in</a>
+    </div>
+    <div class="games-menu" id="games-menu" aria-hidden="true">
+      <div class="games-menu-inner">
+        <div class="games-menu-content">
+          <div class="game-posters">
+            <img src="placeholder.png" alt="Game poster placeholder">
+            <img src="placeholder.png" alt="Game poster placeholder">
+            <img src="placeholder.png" alt="Game poster placeholder">
+            <img src="placeholder.png" alt="Game poster placeholder">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="job-page">
+    <a class="job-back" href="game-developer.html">Back to job</a>
+    <h1>Game Developer</h1>
+    <div class="job-copy">
+      <p>Northwork, Tries to create entertainment and interactive experiences.</p>
+      <p>Work with our team on creative experiences in game development and other.</p>
+      <p>Northwork are active on finding the best fit for Game Developers. This will offer you the experience to work with a small hand of our best devs, this will need you stepping out of your confort zone at times to work in other special projects.</p>
+      <p>Candiates should have a big open heart to games and interactive entertainment, knowledge in Lua, Python, C, C++ and in cases HTML.</p>
+
+      <h2>WHAT WE DO:</h2>
+      <p>Building games and related tools using Lua, Python, C and C++.</p>
+      <p>Working in large complex projects with complex codebases.</p>
+      <p>Create tools and work with tools made already by us for Game Development.</p>
+      <p>Producing stable well-documented code in a small amount of time, debugging as well, optimize code created by other Devs in our Team.</p>
+
+      <h2>WHAT WE DON'T TOLERATE:</h2>
+      <p>Use of AI, we don't AI written code, AI is allowed only in special projects and on debugging depending on the setting.</p>
+      <p>Bad unstable code. As for unstable code is not a non-tolerating situation if its optimized in time and not on released projects.</p>
+      <p>Un-documented code. This being a team work, not leaving notes and explaining of your work will make others confused and create longer times making something work of the undocumented work.</p>
+
+      <h2>REQUIREMENTS:</h2>
+      <p>1 year of experience with coding in Lua.</p>
+      <p>3+ months of experience with coding in C++.</p>
+      <p>Experience with at least Roblox Studio or Unity.</p>
+      <p>Experience optimizing code and games.</p>
+
+      <h2>GOOD SKILLS TO HAVE FOR THIS JOB:</h2>
+      <p>4-5 months of experience with coding in Python.</p>
+      <p>3-5 months of experience with coding in C.</p>
+      <p>3+ months of experience with coding in HTML.</p>
+      <p>Deep understanding of another two or more of the following game technology areas: Animation, Audio, Gameplay, UI/UX, or other.</p>
+    </div>
+    <section class="application-section">
+      <h2>Apply for this job</h2>
+      <p class="application-note"><span class="required-mark">*</span> indicates a required field</p>
+      <form class="application-form" id="application-form" data-role="Game Developer">
+        <label class="application-field">
+          <span>First Name <b class="required-mark">*</b></span>
+          <input type="text" name="firstName" autocomplete="given-name" required>
+        </label>
+        <label class="application-field">
+          <span>Last Name <b class="required-mark">*</b></span>
+          <input type="text" name="lastName" autocomplete="family-name" required>
+        </label>
+        <label class="application-field">
+          <span>Email <b class="required-mark">*</b></span>
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <div class="application-row">
+          <label class="application-field">
+            <span>Country</span>
+            <input type="text" name="country" autocomplete="country-name">
+          </label>
+          <label class="application-field">
+            <span>Phone</span>
+            <input type="tel" name="phone" autocomplete="tel">
+          </label>
+        </div>
+        <label class="application-field">
+          <span>Location (City)</span>
+          <input type="text" name="city" autocomplete="address-level2">
+        </label>
+        <button class="application-submit" type="submit">SUBMIT</button>
+        <p class="application-status" id="application-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav class="footer-socials" aria-label="Social media">
+      <a href="https://discord.gg/SKcwUtDe2K" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="fa-brands fa-discord" aria-hidden="true"></i></a>
+      <span role="img" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></span>
+      <a href="https://www.youtube.com/@NorthworkStudios" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+      <a href="https://www.tiktok.com/@northworkstudios" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+    </nav>
+    <div class="footer-details">
+      <nav class="footer-links" aria-label="Policies">
+        <a href="#">Cookie Policy</a>
+        <a href="#">Legal</a>
+      </nav>
+      <div class="footer-meta">
+        <span class="footer-year">2025</span>
+        <span class="footer-brand">Northwork</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const gamesToggle = document.getElementById("games-toggle");
+    const gamesMenu = document.getElementById("games-menu");
+    const siteHeader = document.querySelector(".site-header");
+
+    function setGamesMenuOpen(isOpen) {
+      gamesToggle.setAttribute("aria-expanded", String(isOpen));
+      gamesMenu.setAttribute("aria-hidden", String(!isOpen));
+      gamesMenu.classList.toggle("is-open", isOpen);
+    }
+
+    gamesToggle.addEventListener("click", () => {
+      setGamesMenuOpen(gamesToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!siteHeader.contains(event.target)) {
+        setGamesMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && gamesToggle.getAttribute("aria-expanded") === "true") {
+        setGamesMenuOpen(false);
+        gamesToggle.focus();
+      }
+    });
+  </script>
+  <script src="career-application.js"></script>
+</body>
+</html>

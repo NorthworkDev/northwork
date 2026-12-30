@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Northwork</title>
+  <link rel="icon" type="image/png" href="flavicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+      margin: 0;
+      background: #111;
+      color: #fff;
+      font-family: "foundry-global-font-family-helvetica-now-text", Arial, sans-serif;
+      font-weight: 700;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #111;
+    }
+
+    .topbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      padding: 0 40px;
+    }
+
+    .topbar-logo {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+
+    .topbar-logo img {
+      display: block;
+      width: 100px;
+      max-height: 42px;
+      object-fit: contain;
+    }
+
+    .navigation {
+      position: absolute;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      transform: translateX(-50%);
+    }
+
+    .navigation a,
+    .navigation button,
+    .login {
+      color: #fff;
+      font: inherit;
+      font-size: 15px;
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+
+    .navigation a:hover,
+    .navigation button:hover,
+    .login:hover {
+      color: #fff;
+    }
+
+    .navigation button {
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .games-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .games-chevron {
+      font-family: "Material Symbols Rounded";
+      font-size: 20px;
+      font-weight: normal;
+      line-height: 1;
+      transition: transform 260ms ease;
+    }
+
+    .games-toggle[aria-expanded="true"] .games-chevron {
+      transform: rotate(180deg);
+    }
+
+    .games-menu {
+      display: grid;
+      grid-template-rows: 0fr;
+      background: #171717;
+      transition: grid-template-rows 320ms ease;
+    }
+
+    .games-menu.is-open {
+      grid-template-rows: 1fr;
+    }
+
+    .games-menu-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .games-menu-content {
+      padding: 24px 40px;
+    }
+
+    .game-posters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .game-posters img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .login {
+      padding: 10px 18px;
+      border: 1px solid #555;
+      border-radius: 999px;
+      background: transparent;
+    }
+
+    .topbar > .login {
+      margin-left: auto;
+    }
+
+    .site-footer {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: auto;
+      padding: 40px 40px;
+      background: #000;
+      color: #fff;
+    }
+
+    .footer-socials,
+    .footer-details,
+    .footer-links {
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-socials {
+      gap: 18px;
+    }
+
+    .footer-socials a,
+    .footer-socials span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .footer-socials i {
+      font-size: 21px;
+    }
+
+    .footer-details {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+      font-size: 13px;
+    }
+
+    .footer-meta {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-year,
+    .footer-brand {
+      color: #888;
+    }
+
+    .footer-links {
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    @media (min-width: 701px) and (max-width: 900px) {
+      .navigation {
+        gap: 18px;
+      }
+
+      .navigation a,
+      .navigation button,
+      .login {
+        font-size: 13px;
+      }
+    }
+
+    .about-content {
+      flex: 1;
+      width: min(100% - 48px, 960px);
+      margin: 0 auto;
+      padding: 72px 0 96px;
+      text-align: center;
+    }
+
+    .about-content h1 {
+      margin: 0 0 32px;
+      font-size: clamp(44px, 8vw, 72px);
+      line-height: 1;
+    }
+
+    .about-content p {
+      margin: 0 0 24px;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 700px) {
+      .topbar {
+        min-height: 68px;
+        padding: 0 18px;
+      }
+
+      .navigation {
+        position: static;
+        gap: 14px;
+        margin: 0 auto;
+        transform: none;
+      }
+
+      .navigation a,
+      .navigation button,
+      .login {
+        font-size: 12px;
+      }
+
+      .games-menu-content {
+        padding: 18px;
+      }
+
+      .game-posters {
+        gap: 10px;
+      }
+
+      .login {
+        padding: 8px 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .topbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        padding: 14px;
+      }
+
+      .navigation {
+        order: 3;
+        flex: 0 0 100%;
+        justify-content: center;
+      }
+
+      .about-content {
+        padding-top: 48px;
+      }
+
+      .about-content p {
+        font-size: 16px;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 18px;
+      }
+
+      .footer-details {
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .footer-meta {
+        gap: 14px;
+      }
+
+      .footer-links {
+        gap: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .games-menu,
+      .games-chevron {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar">
+      <a class="topbar-logo" href="index.html" aria-label="Home">
+        <img src="logo.png" alt="Northwork logo">
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="index.html">HOME</a>
+        <button class="games-toggle" id="games-toggle" type="button" aria-expanded="false" aria-controls="games-menu">
+          GAMES
+          <span class="games-chevron" aria-hidden="true">keyboard_arrow_down</span>
+        </button>
+        <a href="#">SOFTWARE</a>
+        <a href="about.html" aria-current="page">ABOUT</a>
+        <a href="careers.html">CAREERS</a>
+      </nav>
+      <a class="login" href="#">Log in</a>
+    </div>
+    <div class="games-menu" id="games-menu" aria-hidden="true">
+      <div class="games-menu-inner">
+        <div class="games-menu-content">
+          <div class="game-posters">
+            <img src="placeholder.png" alt="Game poster placeholder">
+            <img src="placeholder.png" alt="Game poster placeholder">
+            <img src="placeholder.png" alt="Game poster placeholder">
+            <img src="placeholder.png" alt="Game poster placeholder">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="about-content">
+    <h1>ABOUT US</h1>
+    <p>Northwork, once known as Qwerly, began with a simple idea: create a place where game concepts could grow into something real. Before Qwerly, there was another community called Nexhub. Nexhub was eventually discontinued, and on December 29th, 2025, Qwerly was born. Founded by Sobi, it started as a Roblox development community built around simple game projects, before gradually growing into a broader creative vision that reaches beyond Roblox. A few days after Qwerly was created, RAFA_SPECTRE joined the community as co-founder, becoming part of its journey from its early days.</p>
+    <p>On February 8th, 2026, Qwerly collaborated with M.C. Murkoff Corporation, the game development community founded by RAFA_SPECTRE. During the collaboration, Qwerly held up to 95% ownership and 95% contribution. On May 14th, 2026, Qwerly Romania was introduced, focusing on games inspired by Romania, Sobi’s home country. Then, on June 7th, 2026, Qwerly collaborated with Magic SMP and RyTexhNetwork.</p>
+    <p>On July 3rd, 2026, Qwerly became Northwork, introducing a new name, a new logo, and a renewed direction. Northwork Experiments followed on July 8th, 2026, focusing on lighter, less demanding development projects. On August 19th, 2026, Northwork Science was introduced, dedicated to UI-focused games and experiences.</p>
+    <p>Today, many of our games are still ideas and concepts, but we believe they can become real experiences soon. Progress can be gradual because Sobi is currently the only person actively building and developing projects. Although RAFA_SPECTRE joined as co-founder a few days after Qwerly was created, day-to-day development is still mainly handled by Sobi. Northwork is still growing, and every idea is another possibility waiting to become reality.</p>
+  </main>
+  <footer class="site-footer">
+    <nav class="footer-socials" aria-label="Social media">
+      <a href="https://discord.gg/SKcwUtDe2K" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+        <i class="fa-brands fa-discord" aria-hidden="true"></i>
+      </a>
+      <span role="img" aria-label="X">
+        <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+      </span>
+      <a href="https://www.youtube.com/@NorthworkStudios" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+      </a>
+      <a href="https://www.tiktok.com/@northworkstudios" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+      </a>
+    </nav>
+    <div class="footer-details">
+      <nav class="footer-links" aria-label="Policies">
+        <a href="#">Cookie Policy</a>
+        <a href="#">Legal</a>
+      </nav>
+      <div class="footer-meta">
+        <span class="footer-year">2025</span>
+        <span class="footer-brand">Northwork</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const gamesToggle = document.getElementById("games-toggle");
+    const gamesMenu = document.getElementById("games-menu");
+    const siteHeader = document.querySelector(".site-header");
+
+    function setGamesMenuOpen(isOpen) {
+      gamesToggle.setAttribute("aria-expanded", String(isOpen));
+      gamesMenu.setAttribute("aria-hidden", String(!isOpen));
+      gamesMenu.classList.toggle("is-open", isOpen);
+    }
+
+    gamesToggle.addEventListener("click", () => {
+      setGamesMenuOpen(gamesToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!siteHeader.contains(event.target)) {
+        setGamesMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && gamesToggle.getAttribute("aria-expanded") === "true") {
+        setGamesMenuOpen(false);
+        gamesToggle.focus();
+      }
+    });
+  </script>
+</body>
+</html>

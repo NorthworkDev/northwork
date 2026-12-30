@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northwork - Home</title>
+  <link rel="icon" type="image/png" href="flavicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+      margin: 0;
+      background: #111;
+      color: #fff;
+      font-family: "foundry-global-font-family-helvetica-now-text", Arial, sans-serif;
+      font-weight: 700;
+    }
+
+    .topbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      padding: 0 40px;
+      background: transparent;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #111;
+    }
+
+    .topbar-logo {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+
+    .topbar-logo img {
+      display: block;
+      width: 100px;
+      max-height: 42px;
+      object-fit: contain;
+    }
+
+    .hero {
+      display: flex;
+      flex: 0 0 auto;
+      min-height: calc(100vh - 76px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    .hero-logo img {
+      display: block;
+      width: 180px;
+      max-height: 90px;
+      object-fit: contain;
+    }
+
+    .hero p {
+      margin: 30px 0 0;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .navigation {
+      position: absolute;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      transform: translateX(-50%);
+    }
+
+    .navigation a,
+    .navigation button,
+    .login {
+      color: #fff;
+      font: inherit;
+      font-size: 15px;
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+
+    .navigation a:hover,
+    .navigation button:hover,
+    .login:hover {
+      color: #fff;
+    }
+
+    .navigation button {
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .games-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .games-chevron {
+      font-family: "Material Symbols Rounded";
+      font-size: 20px;
+      font-weight: normal;
+      line-height: 1;
+      transition: transform 260ms ease;
+    }
+
+    .games-toggle[aria-expanded="true"] .games-chevron {
+      transform: rotate(180deg);
+    }
+
+    .games-menu {
+      display: grid;
+      grid-template-rows: 0fr;
+      background: #171717;
+      transition: grid-template-rows 320ms ease;
+    }
+
+    .games-menu.is-open {
+      grid-template-rows: 1fr;
+    }
+
+    .games-menu-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .games-menu-content {
+      padding: 24px 40px;
+    }
+
+    .game-posters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .game-posters img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .login,
+    .hero-button {
+      padding: 10px 18px;
+      border: 1px solid #555;
+      border-radius: 999px;
+      background: transparent;
+    }
+
+    .topbar > .login {
+      margin-left: auto;
+    }
+
+    .hero-button {
+      display: inline-flex;
+      width: 140px;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .vibration-section {
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 40px;
+      background: #111;
+    }
+
+    .vibration-container {
+      display: grid;
+      width: min(100%, 1100px);
+      min-height: 520px;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #333;
+    }
+
+    .vibration-image {
+      min-height: 480px;
+    }
+
+    .vibration-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .vibration-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(32px, 6vw, 88px);
+    }
+
+    .vibration-copy h2 {
+      margin: 0 0 24px;
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: 1.05;
+    }
+
+    .vibration-copy p {
+      margin: 0;
+      font-size: clamp(17px, 1.5vw, 21px);
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .site-footer {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: auto;
+      padding: 40px 40px;
+      background: #000;
+      color: #fff;
+    }
+
+    .footer-socials,
+    .footer-details,
+    .footer-links {
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-socials {
+      gap: 18px;
+    }
+
+    .footer-socials a,
+    .footer-socials span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .footer-socials i {
+      font-size: 21px;
+    }
+
+    .footer-details {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+      font-size: 13px;
+    }
+
+    .footer-meta {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-year,
+    .footer-brand {
+      color: #888;
+    }
+
+    .footer-links {
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    @media (min-width: 701px) and (max-width: 900px) {
+      .navigation {
+        gap: 18px;
+      }
+
+      .navigation a,
+      .navigation button,
+      .login {
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        min-height: 0;
+      }
+
+      .topbar {
+        min-height: 68px;
+        padding: 0 18px;
+      }
+
+      .navigation {
+        position: static;
+        gap: 14px;
+        margin: 0 auto;
+        transform: none;
+      }
+
+      .navigation a,
+      .navigation button,
+      .login {
+        font-size: 12px;
+      }
+
+      .games-menu-content {
+        padding: 18px;
+      }
+
+      .game-posters {
+        gap: 10px;
+      }
+
+      .login {
+        padding: 8px 10px;
+      }
+
+      .vibration-section {
+        min-height: 100vh;
+        padding: 28px 18px;
+      }
+
+      .vibration-container {
+        min-height: 0;
+        grid-template-columns: 1fr;
+      }
+
+      .vibration-image {
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+      }
+
+      .vibration-copy {
+        padding: 32px 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .topbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        padding: 14px;
+      }
+
+      .topbar-logo {
+        flex: 0 0 auto;
+      }
+
+      .navigation {
+        order: 3;
+        flex: 0 0 100%;
+        justify-content: center;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 18px;
+      }
+
+      .footer-details {
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .footer-meta {
+        gap: 14px;
+      }
+
+      .footer-links {
+        gap: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .games-menu,
+      .games-chevron {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar">
+      <a class="topbar-logo" href="index.html" aria-label="Home">
+        <img src="logo.png" alt="Northwork logo">
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">HOME</a>
+        <button class="games-toggle" id="games-toggle" type="button" aria-expanded="false" aria-controls="games-menu">
+          GAMES
+          <span class="games-chevron" aria-hidden="true">keyboard_arrow_down</span>
+        </button>
+        <a href="#">SOFTWARE</a>
+        <a href="about.html">ABOUT</a>
+        <a href="careers.html">CAREERS</a>
+      </nav>
+      <a class="login" href="#">Log in</a>
+    </div>
+    <div class="games-menu" id="games-menu" aria-hidden="true">
+      <div class="games-menu-inner">
+        <div class="games-menu-content">
+          <div class="game-posters">
+            <img src="placeholder.png" alt="Game poster placeholder">
+            <img src="placeholder.png" alt="Game poster placeholder">
+            <img src="placeholder.png" alt="Game poster placeholder">
+            <img src="placeholder.png" alt="Game poster placeholder">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="hero">
+    <div class="hero-logo">
+      <img src="logo.png" alt="Northwork logo">
+    </div>
+    <p>The Place for Games, Bots, Software and more.</p>
+    <div class="hero-actions">
+      <a class="login hero-button" href="careers.html">Join our team</a>
+      <a class="login hero-button" href="https://discord.gg/SKcwUtDe2K">Join us now</a>
+    </div>
+  </main>
+  <section class="vibration-section" aria-labelledby="vibration-title">
+    <div class="vibration-container">
+      <div class="vibration-image">
+        <img src="VT.png" alt="Vibration Tester game preview">
+      </div>
+      <div class="vibration-copy">
+        <h2 id="vibration-title">Vibration Tester</h2>
+        <p>Vibration Tester is a game where u can test your device's vibration! You have plenty of stuff where u can test your device's vibration! Different parts with different vibration systems! [FOR MORE COOL VIBRATION SYSTEMS, CONSIDER UNLOCKING VIP!]</p>
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <nav class="footer-socials" aria-label="Social media">
+      <a href="https://discord.gg/SKcwUtDe2K" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+        <i class="fa-brands fa-discord" aria-hidden="true"></i>
+      </a>
+      <span role="img" aria-label="X">
+        <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+      </span>
+      <a href="https://www.youtube.com/@NorthworkStudios" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+      </a>
+      <a href="https://www.tiktok.com/@northworkstudios" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+      </a>
+    </nav>
+    <div class="footer-details">
+      <nav class="footer-links" aria-label="Policies">
+        <a href="#">Cookie Policy</a>
+        <a href="#">Legal</a>
+      </nav>
+      <div class="footer-meta">
+        <span class="footer-year">2025</span>
+        <span class="footer-brand">Northwork</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const gamesToggle = document.getElementById("games-toggle");
+    const gamesMenu = document.getElementById("games-menu");
+    const siteHeader = document.querySelector(".site-header");
+
+    function setGamesMenuOpen(isOpen) {
+      gamesToggle.setAttribute("aria-expanded", String(isOpen));
+      gamesMenu.setAttribute("aria-hidden", String(!isOpen));
+      gamesMenu.classList.toggle("is-open", isOpen);
+    }
+
+    gamesToggle.addEventListener("click", () => {
+      setGamesMenuOpen(gamesToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!siteHeader.contains(event.target)) {
+        setGamesMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && gamesToggle.getAttribute("aria-expanded") === "true") {
+        setGamesMenuOpen(false);
+        gamesToggle.focus();
+      }
+    });
+  </script>
+</body>
+</html>
