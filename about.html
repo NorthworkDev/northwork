@@ -329,7 +329,113 @@
         transition: none;
       }
     }
+
+    .owners-section {
+      width: min(100% - 48px, 1960px);
+      margin: -28px auto 96px;
+      text-align: center;
+    }
+
+    .owners-section h2 {
+      margin: 0 0 28px;
+      font-size: clamp(28px, 5vw, 40px);
+      line-height: 1.1;
+    }
+
+    .owners-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 22px;
+      text-align: left;
+    }
+
+    .owner-card {
+      min-width: 0;
+      overflow: hidden;
+      padding: 28px;
+      border: 1px solid #303030;
+      border-radius: 18px;
+      background: #1b1b1b;
+    }
+
+    .owner-card-fifth {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .owner-card-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .owner-avatar {
+      display: block;
+      width: 76px;
+      height: 76px;
+      flex: 0 0 76px;
+      border: 2px solid #444;
+      border-radius: 50%;
+      background: #080808;
+      object-fit: cover;
+    }
+
+    .owner-name {
+      margin: 0;
+      color: #fff;
+      font-size: 21px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .owner-role {
+      margin: 6px 0 0;
+      color: #999;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .owner-divider {
+      height: 1px;
+      margin: 22px 0 18px;
+      border: 0;
+      background: #3a3a3a;
+    }
+
+    .owner-message {
+      margin: 0;
+      color: #c8c8c8;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 1000px) {
+      .owners-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .owners-section {
+        margin-top: -12px;
+        margin-bottom: 72px;
+      }
+
+      .owners-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .owner-card {
+        padding: 22px;
+      }
+    }
+
   </style>
+
 </head>
 <body>
   <header class="site-header">
@@ -369,6 +475,71 @@
     <p>On July 3rd, 2026, Qwerly became Northwork, introducing a new name, a new logo, and a renewed direction. Northwork Experiments followed on July 8th, 2026, focusing on lighter, less demanding development projects. On August 19th, 2026, Northwork Science was introduced, dedicated to UI-focused games and experiences.</p>
     <p>Today, many of our games are still ideas and concepts, but we believe they can become real experiences soon. Progress can be gradual because Sobi is currently the only person actively building and developing projects. Although RAFA_SPECTRE joined as co-founder a few days after Qwerly was created, day-to-day development is still mainly handled by Sobi. Northwork is still growing, and every idea is another possibility waiting to become reality.</p>
   </main>
+
+  <section class="owners-section" aria-labelledby="owners-heading">
+    <h2 id="owners-heading">MEET THE TEAM</h2>
+    <div class="owners-grid">
+      <article class="owner-card">
+        <div class="owner-card-header">
+          <img class="owner-avatar" src="./PFP1.png" alt="Sobi profile picture">
+          <div>
+            <h3 class="owner-name">Sobi</h3>
+            <p class="owner-role">Founder</p>
+          </div>
+        </div>
+        <hr class="owner-divider">
+        <p class="owner-message">Sup! I'm Sobi, the founder of Northwork. I'm glad you're here and hope you enjoy following our projects as they grow.</p>
+      </article>
+
+      <article class="owner-card">
+        <div class="owner-card-header">
+          <img class="owner-avatar" src="./PFP2.png" alt="RAFA_SPECTRE profile picture">
+          <div>
+            <h3 class="owner-name">RAFA_SPECTRE</h3>
+            <p class="owner-role">Co-Founder</p>
+          </div>
+        </div>
+        <hr class="owner-divider">
+        <p class="owner-message">Yoo! I'm the co-founder of Northwork! It's great to be part of this journey. We look forward to sharing what we're building on Northwork and Murkoff!</p>
+      </article>
+
+      <article class="owner-card">
+        <div class="owner-card-header">
+          <img class="owner-avatar" src="./PFP3.png" alt="Third owner profile picture">
+          <div>
+            <h3 class="owner-name">Rytexh</h3>
+            <p class="owner-role">Co-Founder</p>
+          </div>
+        </div>
+        <hr class="owner-divider">
+        <p class="owner-message">Creating, Developing, Innovating. Helping shape the future of Northwork through game developing, custom software, automation,  and everything in between. No limits, just possibilities.</p>
+      </article>
+
+      <article class="owner-card">
+        <div class="owner-card-header">
+          <img class="owner-avatar" src="./PFP4.png" alt="Fourth owner profile picture">
+          <div>
+            <h3 class="owner-name">Claudivania</h3>
+            <p class="owner-role">Manager</p>
+          </div>
+        </div>
+        <hr class="owner-divider">
+        <p class="owner-message">Heya! I'm a manager of Northwork and i'm there for ensuring you and everyone else has great time there.</p>
+      </article>
+
+      <article class="owner-card owner-card-fifth">
+        <div class="owner-card-header">
+          <img class="owner-avatar" src="./PFP5.png" alt="New owner profile picture">
+          <div>
+            <h3 class="owner-name">Varutzutsc</h3>
+            <p class="owner-role">Site Developer</p>
+          </div>
+        </div>
+        <hr class="owner-divider">
+        <p class="owner-message">Part-Time Producer, Web Developer and Femboy.</p>
+      </article>
+    </div>
+  </section>
   <footer class="site-footer">
     <nav class="footer-socials" aria-label="Social media">
       <a href="https://discord.gg/SKcwUtDe2K" target="_blank" rel="noopener noreferrer" aria-label="Discord">
